@@ -282,11 +282,12 @@ async function searchMatches() {
     }
 
     renderLeaderboard(data);
-    showStatus(
-      `Đã xử lý ${data.matchesFound} trận đấu. BXH được tổng hợp từ dữ liệu API trả về.`,
-      "success"
-    );
-  } catch (error) {
+    const processed = Number(data.processedMatches || 0);
+    const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+    let message = `Đã lấy được dữ liệu ${processed}/${data.matchesFound || 0} trận. BXH cộng Pts theo trường score Garena trả về.`;
+    if (warnings.length) message += " Lưu ý: một số trận không tải được chi tiết (" + warnings[0] + ").";
+    if (!processed && data.message) message = data.message;
+    showStatus(message, warnings.length ? "info" : "success");  } catch (error) {
     showStatus(error.message || "Có lỗi xảy ra khi tra cứu.", "error");
   } finally {
     btn.disabled = false;
