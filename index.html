@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLVT STUDIO | Match Center</title>
+<style>
+:root {
+  --green: #16a36a;
+  --dark: #10251d;
+  --bg: #f3f7f5;
+  --line: #e4ece7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #17251e;
+}
+header {
+  background: #10251d;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.logo { font-size: 23px; font-weight: 900; letter-spacing: 1px; }
+.logo span { color: #42d99a; }
+.header-small { color: #b9c9c0; font-size: 12px; }
+main { max-width: 1150px; margin: 35px auto; padding: 0 18px; }
+.hero { margin-bottom: 25px; }
+.hero h1 { margin: 0 0 8px; font-size: 30px; }
+.hero p { color: #718078; margin: 0; line-height: 1.5; }
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 5px 20px #10251d08;
+  margin-bottom: 20px;
+}
+.panel h2 { margin: 0 0 18px; font-size: 18px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.field input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce6df;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+.field input:focus { border-color: var(--green); }
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 14px;
+}
+.primary { background: var(--green); color: white; }
+.secondary { background: #edf4ef; color: #254333; }
+button:disabled { opacity: .55; cursor: wait; }
+.status {
+  display: none;
+  margin-top: 15px;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.status.info { display: block; background: #eef6ff; color: #24517b; }
+.status.error { display: block; background: #fff0f0; color: #a52c2c; }
+.status.success { display: block; background: #eaf8f0; color: #17663d; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat {
+  background: white;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stat small { color: #718078; display: block; margin-bottom: 8px; }
+.stat strong { font-size: 25px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th {
+  background: #10251d;
+  color: white;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 12px;
+  text-align: center;
+  font-size: 13px;
+}
+td.team { text-align: left; font-weight: 800; }
+tr:nth-child(even) { background: #f8fbf9; }
+.rank { font-weight: 900; color: var(--green); }
+.points { font-weight: 900; color: #087d4b; }
+.members { color: #7b8981; font-size: 11px; font-weight: 400; margin-top: 5px; }
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #87948c;
+}
+footer {
+  text-align: center;
+  color: #829087;
+  font-size: 12px;
+  padding: 25px;
+}
+@media(max-width:700px) {
+  header { padding: 18px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 24px; }
+  main { margin-top: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VLVT <span>STUDIO</span></div>
+  <div class="header-small">FREE FIRE MATCH CENTER</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Bảng xếp hạng giải đấu</h1>
+    <p>Nhập UID người chơi để tra cứu lịch sử trận đấu và tổng hợp kết quả các đội.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Tra cứu trận đấu</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>UID người chơi</label>
+        <input id="uid" placeholder="Nhập UID Free Fire">
+      </div>
+      <div class="field">
+        <label>Từ thời gian</label>
+        <input id="start" type="datetime-local">
+      </div>
+      <div class="field">
+        <label>Đến thời gian</label>
+        <input id="end" type="datetime-local">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="searchBtn" onclick="searchMatches()">TRA CỨU BXH</button>
+      <button class="secondary" onclick="resetPage()">LÀM MỚI</button>
+    </div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><small>Số trận tìm thấy</small><strong id="matchCount">0</strong></div>
+    <div class="stat"><small>Số đội</small><strong id="teamCount">0</strong></div>
+    <div class="stat"><small>Tổng lượt hạ gục</small><strong id="killCount">0</strong></div>
+    <div class="stat"><small>Tổng Booyah</small><strong id="booyahCount">0</strong></div>
+  </section>
+
+  <section class="panel">
+    <h2>Bảng xếp hạng tổng</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>HẠNG</th>
+            <th>ĐỘI</th>
+            <th>BOOYAH</th>
+            <th>ELIMS</th>
+            <th>GAMES</th>
+            <th>PTS</th>
+          </tr>
+        </thead>
+        <tbody id="ranking">
+          <tr><td colspan="6" class="empty">Chưa có dữ liệu. Hãy nhập UID để tra cứu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>VLVT STUDIO · FREE FIRE MATCH CENTER</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function showStatus(message, type = "info") {
+  const el = $("status");
+  el.className = "status " + type;
+  el.textContent = message;
+}
+
+function resetPage() {
+  $("uid").value = "";
+  $("ranking").innerHTML =
+    '<tr><td colspan="6" class="empty">Chưa có dữ liệu. Hãy nhập UID để tra cứu.</td></tr>';
+  $("matchCount").textContent = "0";
+  $("teamCount").textContent = "0";
+  $("killCount").textContent = "0";
+  $("booyahCount").textContent = "0";
+  $("status").className = "status";
+}
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("vi-VN");
+}
+
+async function searchMatches() {
+  const uid = $("uid").value.trim();
+  const startValue = $("start").value;
+  const endValue = $("end").value;
+
+  if (!uid) {
+    showStatus("Bạn chưa nhập UID người chơi.", "error");
+    return;
+  }
+  if (!/^\d+$/.test(uid)) {
+    showStatus("UID chỉ được chứa chữ số.", "error");
+    return;
+  }
+  if (!startValue || !endValue) {
+    showStatus("Vui lòng chọn thời gian bắt đầu và kết thúc.", "error");
+    return;
+  }
+
+  const startTime = Math.floor(new Date(startValue).getTime() / 1000);
+  const endTime = Math.floor(new Date(endValue).getTime() / 1000);
+
+  if (!Number.isFinite(startTime) || !Number.isFinite(endTime) || endTime <= startTime) {
+    showStatus("Khoảng thời gian không hợp lệ.", "error");
+    return;
+  }
+
+  const btn = $("searchBtn");
+  btn.disabled = true;
+  btn.textContent = "ĐANG TRA CỨU...";
+  showStatus("Đang tìm trận đấu và tổng hợp kết quả. Vui lòng chờ...", "info");
+
+  try {
+    const response = await fetch("/api/leaderboard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accountId: uid, startTime, endTime })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Không thể lấy dữ liệu trận đấu.");
+    }
+
+    renderLeaderboard(data);
+    showStatus(
+      `Đã xử lý ${data.matchesFound} trận đấu. BXH được tổng hợp từ dữ liệu API trả về.`,
+      "success"
+    );
+  } catch (error) {
+    showStatus(error.message || "Có lỗi xảy ra khi tra cứu.", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "TRA CỨU BXH";
+  }
+}
+
+function renderLeaderboard(data) {
+  const teams = data.teams || [];
+  $("matchCount").textContent = formatNumber(data.matchesFound);
+  $("teamCount").textContent = formatNumber(teams.length);
+
+  $("killCount").textContent = formatNumber(
+    teams.reduce((sum, team) => sum + team.elims, 0)
+  );
+  $("booyahCount").textContent = formatNumber(
+    teams.reduce((sum, team) => sum + team.booyah, 0)
+  );
+
+  if (!teams.length) {
+    $("ranking").innerHTML =
+      '<tr><td colspan="6" class="empty">Không tìm thấy dữ liệu đội trong các trận này.</td></tr>';
+    return;
+  }
+
+  $("ranking").innerHTML = teams.map((team, index) => {
+    const members = (team.members || []).join(" · ");
+    return `
+      <tr>
+        <td class="rank">${index + 1}</td>
+        <td class="team">
+          ${escapeHtml(team.teamName || "TEAM CHƯA ĐẶT TÊN")}
+          <div class="members">${escapeHtml(members)}</div>
+        </td>
+        <td>${formatNumber(team.booyah)}</td>
+        <td>${formatNumber(team.elims)}</td>
+        <td>${formatNumber(team.games)}</td>
+        <td class="points">${formatNumber(team.pts)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// Mặc định chọn khoảng 1 ngày gần nhất.
+(function setDefaultDates() {
+  const now = new Date();
+  const earlier = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  const toLocal = date => {
+    const offset = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+  };
+  $("start").value = toLocal(earlier);
+  $("end").value = toLocal(now);
+})();
+</script>
+</body>
+</html>
