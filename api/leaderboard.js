@@ -25,6 +25,7 @@ function aggregate(rows){
 }
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");
+ if(req.method==="GET")return res.status(200).json({ok:true,service:"VLVT STUDIO leaderboard API",message:"Backend đang chạy. Gửi POST với accountId, startTime, endTime để tra cứu."});
  if(req.method!=="POST")return res.status(405).json({error:"Chỉ hỗ trợ POST."});
  try{
   const {accountId,startTime,endTime}=req.body||{};
